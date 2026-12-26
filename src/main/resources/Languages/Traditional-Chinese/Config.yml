@@ -178,7 +178,7 @@ Database-Management:
         Rollback-With-Backup: true
     
 #簽到獎勵任務順序
-#默認順序依次是 物品獎勵 -> 命令執行 -> 信息發送 -> 廣播信息-> 播放聲音
+#默認順序依次是 物品獎勵 -> 命令執行 -> 信息發送 -> 廣播信息 -> 播放聲音
 Reward-Task-Sequence:
 - ITEMS_REWARD
 - COMMANDS_EXECUTION

@@ -32,7 +32,7 @@ public abstract class SignInRewardUtil
 {
     @Override
     public void giveReward(Storage playerData) {
-        String queue = String.valueOf(SignInQueue.getInstance().getRank(playerData.getUserUUID()));
+        String rank = String.valueOf(SignInQueue.getInstance().getRank(playerData.getUserUUID()));
         if (playerData.getPlayer() != null) {
             Player player = playerData.getPlayer();
             List<ItemStack> rewardItems = getRewardItems(player);
@@ -58,26 +58,23 @@ public abstract class SignInRewardUtil
                             break;
                         }
                         case MESSAGES_SENDING: {
-                            messages.stream().forEach(message -> {
-                                Map<String, String> placeholders = MessageUtil.getDefaultPlaceholders();
-                                placeholders.put("{continuous}", String.valueOf(playerData.getContinuousSignIn()));
-                                placeholders.put("{queue}", queue);
-                                placeholders.put("{total-number}", String.valueOf(playerData.getCumulativeNumber()));
-                                placeholders.put("{player}", player.getName());
-                                MessageUtil.sendMessage(player, message, placeholders);
-                            });
+                            Map<String, String> placeholders = MessageUtil.getDefaultPlaceholders();
+                            placeholders.put("{continuous}", String.valueOf(playerData.getContinuousSignIn()));
+                            placeholders.put("{queue}", rank);
+                            placeholders.put("{total-number}", String.valueOf(playerData.getCumulativeNumber()));
+                            placeholders.put("{player}", player.getName());
+                            messages.stream().forEach(message -> MessageUtil.sendMessage(player, message, placeholders));
                             break;
                         }
                         case BROADCAST_MESSAGES_SENDING: {
-                            broadcast.stream().forEach(message -> {
-                                Bukkit.getOnlinePlayers().stream().forEach(players -> {
-                                    Map<String, String> placeholders = MessageUtil.getDefaultPlaceholders();
-                                    placeholders.put("{continuous}", String.valueOf(playerData.getContinuousSignIn()));
-                                    placeholders.put("{queue}", queue);
-                                    placeholders.put("{total-number}", String.valueOf(playerData.getCumulativeNumber()));
-                                    placeholders.put("{player}", player.getName());
-                                    MessageUtil.sendMessage(players, message, placeholders);
-                                });
+                            Map<String, String> placeholders = MessageUtil.getDefaultPlaceholders();
+                            placeholders.put("{continuous}", String.valueOf(playerData.getContinuousSignIn()));
+                            placeholders.put("{queue}", rank);
+                            placeholders.put("{total-number}", String.valueOf(playerData.getCumulativeNumber()));
+                            placeholders.put("{player}", player.getName());
+                            broadcast.stream().forEach(m -> {
+                                String message = MessageUtil.toPlaceholderAPIResult(player, m);
+                                Bukkit.getOnlinePlayers().stream().forEach(players -> MessageUtil.sendMessage(players, message, placeholders));
                             });
                             break;
                         }
@@ -93,7 +90,7 @@ public abstract class SignInRewardUtil
             if (ConfigurationUtil.getConfig(ConfigurationType.CONFIG).getBoolean("Reward-Message") && 
                 (!rewardItems.isEmpty() || !signinRewardCommands.isEmpty() || !messages.isEmpty() || !broadcast.isEmpty() || !sounds.isEmpty())) {
                 Map<String, String> placeholders = MessageUtil.getDefaultPlaceholders();
-                placeholders.put("{player}", playerData.getName());
+                placeholders.put("{player}", player.getName());
                 placeholders.put("{group}", getGroup().getGroupName());
                 placeholders.put("{rewardType}", getModule().getDisplayName());
                 Stream.concat(Bukkit.getOnlinePlayers().stream(), Stream.of(Bukkit.getConsoleSender()))

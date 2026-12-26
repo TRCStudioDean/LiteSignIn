@@ -179,7 +179,7 @@ Database-Management:
         Rollback-With-Backup: true
     
 #签到奖励任务顺序
-#默认顺序依次是 物品奖励 -> 命令执行 -> 信息发送 -> 广播信息-> 播放声音
+#默认顺序依次是 物品奖励 -> 命令执行 -> 信息发送 -> 广播信息 -> 播放声音
 Reward-Task-Sequence:
 - ITEMS_REWARD
 - COMMANDS_EXECUTION

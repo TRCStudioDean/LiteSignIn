@@ -2,6 +2,7 @@ package studio.trc.bukkit.litesignin.util;
 
 import java.io.Serializable;
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -435,13 +436,13 @@ public class SignInDate
             return null;
         }
         // Left has date and right has no date
-        if (leftPart.contains(" ") && !rightPart.contains(" ")) {
+        if (leftPart.contains("-") && !rightPart.contains("-")) {
             rightDate.setYear(leftDate.getYear());
             rightDate.setMonth(leftDate.getMonth());
             rightDate.setDay(leftDate.getDay());
         }
         // Same as above
-        if (!leftPart.contains(" ") && rightPart.contains(" ")) {
+        if (!leftPart.contains("-") && rightPart.contains("-")) {
             leftDate.setYear(rightDate.getYear());
             leftDate.setMonth(rightDate.getMonth());
             leftDate.setDay(rightDate.getDay());
